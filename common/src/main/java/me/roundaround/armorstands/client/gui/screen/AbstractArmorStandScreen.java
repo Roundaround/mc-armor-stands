@@ -232,13 +232,14 @@ public abstract class AbstractArmorStandScreen extends AbstractContainerScreen<A
   }
 
   @Override
-  public void extractRenderState(@NonNull GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-    int adjustedMouseX = this.cursorLocked ? -1 : mouseX;
-    int adjustedMouseY = this.cursorLocked ? -1 : mouseY;
-
+  public void extractRenderState(@NonNull GuiGraphicsExtractor context) {
     ((HudAccessor) this.minecraft.gui.hud).invokeExtractVignette(context, this.minecraft.getCameraEntity());
 
-    super.extractRenderState(context, adjustedMouseX, adjustedMouseY, delta);
+    if (this.cursorLocked) {
+      context.extractWithoutMouse(() -> super.extractRenderState(context));
+    } else {
+      super.extractRenderState(context);
+    }
 
     this.messageRenderer.render(context);
   }
@@ -249,11 +250,11 @@ public abstract class AbstractArmorStandScreen extends AbstractContainerScreen<A
   }
 
   @Override
-  public void extractBackground(@NonNull GuiGraphicsExtractor drawContext, int mouseX, int mouseY, float delta) {
+  public void extractBackground(@NonNull GuiGraphicsExtractor drawContext) {
   }
 
   @Override
-  protected void extractLabels(@NonNull GuiGraphicsExtractor drawContext, int mouseX, int mouseY) {
+  protected void extractLabels(@NonNull GuiGraphicsExtractor drawContext) {
   }
 
   @Override
@@ -429,6 +430,10 @@ public abstract class AbstractArmorStandScreen extends AbstractContainerScreen<A
         (input.input() == InputConstants.KEY_LALT || input.input() == InputConstants.KEY_RALT)) {
       this.unlockCursor();
       return true;
+    }
+
+    if (this.utilizesInventory) {
+      return super.keyReleased(input);
     }
 
     return this.getFocused() != null && this.getFocused().keyReleased(input);

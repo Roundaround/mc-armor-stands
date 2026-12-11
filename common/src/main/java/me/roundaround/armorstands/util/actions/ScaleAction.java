@@ -1,7 +1,6 @@
 package me.roundaround.armorstands.util.actions;
 
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.decoration.ArmorStand;
@@ -65,7 +64,7 @@ public class ScaleAction implements ArmorStandAction {
   }
 
   public static void setScale(ArmorStand armorStand, float scale, boolean round) {
-    float target = Mth.clamp(scale, 0.01f, 10f);
+    float target = Math.clamp(scale, 0.01f, 10f);
     if (round) {
       if (target < 1) {
         target = Math.round(target * 4) / 4f;

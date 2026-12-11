@@ -1,7 +1,6 @@
 package me.roundaround.armorstands.mixin;
 
 import me.roundaround.armorstands.client.gui.screen.AbstractArmorStandScreen;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
@@ -22,7 +21,7 @@ public abstract class HudMixin {
   private Minecraft minecraft;
 
   @Inject(method = "extractRenderState", at = @At(value = "HEAD"), cancellable = true)
-  private void suppressHudForArmorStandScreen(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+  private void suppressHudForArmorStandScreen(GuiGraphicsExtractor graphics, CallbackInfo ci) {
     if (this.minecraft.gui.screen() instanceof AbstractArmorStandScreen) {
       ci.cancel();
     }

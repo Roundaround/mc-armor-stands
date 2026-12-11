@@ -316,8 +316,8 @@ public class ArmorStandPoseScreen extends AbstractArmorStandScreen {
   }
 
   @Override
-  public void extractRenderState(@NonNull GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-    super.extractRenderState(context, mouseX, mouseY, delta);
+  public void extractRenderState(@NonNull GuiGraphicsExtractor context) {
+    super.extractRenderState(context);
 
     EulerAngleParameter hoveredParam = this.getHoveredParameter();
     if (hoveredParam != null) {

@@ -9,8 +9,8 @@ import me.roundaround.armorstands.network.ScreenType;
 import me.roundaround.armorstands.screen.ArmorStandScreenHandler;
 import me.roundaround.trove.client.gui.widget.ToggleWidget;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.screens.social.EntityPortraitWidget;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.inventory.Slot;
@@ -25,8 +25,6 @@ public class ArmorStandInventoryScreen extends AbstractArmorStandScreen {
       "textures/gui/container/inventory.png"
   );
 
-  private float prevMouseX;
-  private float prevMouseY;
   private ToggleWidget showArmsToggle;
   private ToggleWidget lockInventoryToggle;
 
@@ -68,21 +66,14 @@ public class ArmorStandInventoryScreen extends AbstractArmorStandScreen {
   protected void repositionElements() {
     this.leftPos = (this.width - BACKGROUND_WIDTH) / 2;
     this.topPos = (this.height - BACKGROUND_HEIGHT) / 2;
+    this.updateSlotWidgets();
     super.repositionElements();
   }
 
   @Override
-  public void extractRenderState(@NonNull GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-    super.extractRenderState(context, mouseX, mouseY, delta);
-    this.extractTooltip(context, mouseX, mouseY);
-    this.prevMouseX = mouseX;
-    this.prevMouseY = mouseY;
-  }
-
-  @Override
-  public void extractBackground(@NonNull GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+  public void extractBackground(@NonNull GuiGraphicsExtractor context) {
     context.blit(
-        RenderPipelines.GUI_TEXTURED,
+        GuiPipeline.TEXTURED,
         CUSTOM_TEXTURE,
         this.leftPos,
         this.topPos,
@@ -109,7 +100,7 @@ public class ArmorStandInventoryScreen extends AbstractArmorStandScreen {
       }
     }
 
-    InventoryScreen.extractEntityInInventoryFollowsMouse(
+    EntityPortraitWidget.extractEntityInInventoryFollowsMouse(
         context,
         this.leftPos + 62,
         this.topPos + 8,
@@ -117,8 +108,6 @@ public class ArmorStandInventoryScreen extends AbstractArmorStandScreen {
         this.topPos + 78,
         30,
         0.0625f,
-        this.prevMouseX,
-        this.prevMouseY,
         this.getArmorStand()
     );
   }

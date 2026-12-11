@@ -73,11 +73,17 @@ public class ArmorStandScreenHandler extends AbstractContainerMenu {
 
   private void initSlots() {
     for (int col = 0; col < 9; ++col) {
-      this.addSlot(new Slot(this.playerInventory, col, 8 + col * 18, 142));
+      this.addSlot(new Slot(this.playerInventory, col, 8 + col * 18, 142, Slot.Section.HOTBAR));
     }
     for (int row = 0; row < 3; row++) {
       for (int col = 0; col < 9; col++) {
-        this.addSlot(new Slot(this.playerInventory, col + (row + 1) * 9, 8 + col * 18, 84 + row * 18));
+        this.addSlot(new Slot(
+            this.playerInventory,
+            col + (row + 1) * 9,
+            8 + col * 18,
+            84 + row * 18,
+            Slot.Section.INVENTORY
+        ));
       }
     }
 
@@ -85,7 +91,7 @@ public class ArmorStandScreenHandler extends AbstractContainerMenu {
       int slotIndex = i;
       final EquipmentSlot equipmentSlot = HAND_SLOT_ORDER[i];
 
-      Slot slot = this.addSlot(new Slot(this.inventory, slotIndex, 116, 44 + slotIndex * 18) {
+      Slot slot = this.addSlot(new Slot(this.inventory, slotIndex, 116, 44 + slotIndex * 18, Slot.Section.EQUIPMENT) {
         @Override
         public void setByPlayer(@NonNull ItemStack stack) {
           ArmorStandScreenHandler.this.armorStand.setItemSlot(equipmentSlot, stack);
@@ -122,7 +128,7 @@ public class ArmorStandScreenHandler extends AbstractContainerMenu {
     for (int i = 0; i < 4; i++) {
       final EquipmentSlot equipmentSlot = EQUIPMENT_SLOT_ORDER[i];
 
-      Slot slot = this.addSlot(new Slot(this.inventory, 2 + 3 - i, 44, 8 + i * 18) {
+      Slot slot = this.addSlot(new Slot(this.inventory, 2 + 3 - i, 44, 8 + i * 18, Slot.Section.EQUIPMENT) {
         @Override
         public void setByPlayer(@NonNull ItemStack stack) {
           ArmorStandScreenHandler.this.armorStand.setItemSlot(equipmentSlot, stack);

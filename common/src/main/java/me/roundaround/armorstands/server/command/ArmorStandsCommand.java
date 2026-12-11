@@ -8,12 +8,13 @@ import me.roundaround.armorstands.generated.Constants;
 import me.roundaround.armorstands.server.ArmorStandUsers;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.GameProfileArgument;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.server.players.NameAndId;
 import net.minecraft.server.players.PlayerList;
 import java.util.Collection;
@@ -34,18 +35,18 @@ public class ArmorStandsCommand {
 
   public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
     LiteralArgumentBuilder<CommandSourceStack> baseCommand = Commands.literal(Constants.MOD_ID)
-        .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER));
+        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS));
 
     LiteralArgumentBuilder<CommandSourceStack> addSub = Commands.literal("add")
         .then(Commands.argument("targets", GameProfileArgument.gameProfile())
-            .suggests((context, builder) -> {
-              PlayerList playerManager = context.getSource().getServer().getPlayerList();
+            .suggests(SuggestionProviders.serverOnly((server, context, builder) -> {
+              PlayerList playerManager = server.getPlayerList();
               Stream<String> playerNames = playerManager.getPlayers()
                   .stream()
                   .filter((player) -> !ArmorStandUsers.contains(player.nameAndId()))
                   .map((player) -> player.getGameProfile().name());
-              return SharedSuggestionProvider.suggest(playerNames, builder);
-            })
+              return SuggestionContext.suggest(playerNames, builder);
+            }))
             .executes((context) -> executeAdd(
                 context.getSource(),
                 GameProfileArgument.getGameProfiles(context, "targets")
@@ -53,10 +54,9 @@ public class ArmorStandsCommand {
 
     LiteralArgumentBuilder<CommandSourceStack> removeSub = Commands.literal("remove")
         .then(Commands.argument("targets", GameProfileArgument.gameProfile())
-            .suggests((context, builder) -> SharedSuggestionProvider.suggest(
-                ArmorStandUsers.listNames(context.getSource()
-                    .getServer()), builder
-            ))
+            .suggests(SuggestionProviders.serverOnly((server, context, builder) -> SuggestionContext.suggest(
+                ArmorStandUsers.listNames(server), builder
+            )))
             .executes((context) -> executeRemove(
                 context.getSource(),
                 GameProfileArgument.getGameProfiles(context, "targets")

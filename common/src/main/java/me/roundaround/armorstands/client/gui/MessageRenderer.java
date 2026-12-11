@@ -6,7 +6,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 
 import java.util.Optional;
 
@@ -77,7 +76,7 @@ public class MessageRenderer {
       int width = textRenderer.width(this.text);
       int x = (screen.width - width) / 2;
       int y = screen.height - Button.DEFAULT_HEIGHT - 1 - 6 - textRenderer.lineHeight;
-      float opacity = Mth.clamp(this.timeRemaining / 10f, 0f, 1f);
+      float opacity = Math.clamp(this.timeRemaining / 10f, 0f, 1f);
 
       int backgroundAlpha = client.options.getBackgroundColor(0) >> 24 & 0xFF;
 

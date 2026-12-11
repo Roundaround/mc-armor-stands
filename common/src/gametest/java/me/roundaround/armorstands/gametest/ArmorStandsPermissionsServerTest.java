@@ -1,13 +1,12 @@
 package me.roundaround.armorstands.gametest;
 
-import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.tree.CommandNode;
 import me.roundaround.allay.api.gametest.ServerGameTest;
 import me.roundaround.armorstands.generated.Constants;
 import me.roundaround.armorstands.server.ArmorStandUsers;
 import me.roundaround.trove.gametest.ServerTest;
 import me.roundaround.trove.gametest.ServerTestContext;
-import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.ParseBox;
+import net.minecraft.commands.ParseContext;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.players.NameAndId;
 
@@ -41,11 +40,15 @@ public class ArmorStandsPermissionsServerTest implements ServerTest {
     });
 
     context.runOnServer((server) -> {
-      CommandDispatcher<CommandSourceStack> dispatcher = server.getCommands().getDispatcher();
-      CommandNode<CommandSourceStack> node = dispatcher.getRoot().getChild(Constants.MOD_ID);
-      check(node != null, "/" + Constants.MOD_ID + " command is registered");
-      check(node.canUse(server.createCommandSourceStack()), "the console (op) may use the command");
-      check(!node.canUse(player.createCommandSourceStack()), "a non-op player may not use the command");
+      ParseBox commands = server.getCommands().parseBox();
+      check(
+          !commands.parse(Constants.MOD_ID, ParseContext.of(server.createCommandSourceStack())).isEmpty(),
+          "/" + Constants.MOD_ID + " command is registered and the console (op) may use it"
+      );
+      check(
+          commands.parse(Constants.MOD_ID, ParseContext.of(player)).isEmpty(),
+          "a non-op player may not use the command"
+      );
     });
 
     // The console is permitted, so reload runs cleanly end to end.

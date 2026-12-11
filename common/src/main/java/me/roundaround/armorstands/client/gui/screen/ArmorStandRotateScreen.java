@@ -226,8 +226,8 @@ public class ArmorStandRotateScreen extends AbstractArmorStandScreen {
   private static final float ARC_RADIUS = 1.0f;
 
   @Override
-  public void extractRenderState(@NonNull GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-    super.extractRenderState(context, mouseX, mouseY, delta);
+  public void extractRenderState(@NonNull GuiGraphicsExtractor context) {
+    super.extractRenderState(context);
 
     for (YawPreviewButton preview : this.yawPreviewButtons) {
       if (preview.button.isHovered()) {

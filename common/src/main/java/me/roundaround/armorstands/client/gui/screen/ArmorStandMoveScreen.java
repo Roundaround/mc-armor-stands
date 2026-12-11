@@ -14,6 +14,7 @@ import me.roundaround.armorstands.screen.ArmorStandScreenHandler;
 import me.roundaround.armorstands.util.MoveMode;
 import me.roundaround.armorstands.util.MoveUnits;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.AbstractCycleButton;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.core.Direction;
@@ -202,8 +203,8 @@ public class ArmorStandMoveScreen extends AbstractArmorStandScreen {
   }
 
   @Override
-  public void extractRenderState(@NonNull GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-    super.extractRenderState(context, mouseX, mouseY, delta);
+  public void extractRenderState(@NonNull GuiGraphicsExtractor context) {
+    super.extractRenderState(context);
 
     Direction hoveredDirection = this.getHoveredMoveDirection();
     if (hoveredDirection != null) {
@@ -251,7 +252,7 @@ public class ArmorStandMoveScreen extends AbstractArmorStandScreen {
     this.prevFacing = currentFacing;
   }
 
-  private void onMoveModeChange(CycleButton<MoveMode> button, MoveMode value) {
+  private void onMoveModeChange(AbstractCycleButton<MoveMode> button, MoveMode value) {
     this.mode = value;
     this.units = this.mode.getDefaultUnits();
     this.unitsButton.setValue(this.units);
@@ -267,7 +268,7 @@ public class ArmorStandMoveScreen extends AbstractArmorStandScreen {
     this.layout.arrangeElements();
   }
 
-  private void onMoveUnitsChange(CycleButton<MoveUnits> button, MoveUnits value) {
+  private void onMoveUnitsChange(AbstractCycleButton<MoveUnits> button, MoveUnits value) {
     this.units = value;
     this.moveButtons.forEach((moveButton) -> moveButton.setUnits(this.units));
   }

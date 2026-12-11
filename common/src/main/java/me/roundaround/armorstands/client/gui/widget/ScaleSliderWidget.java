@@ -143,7 +143,7 @@ public class ScaleSliderWidget extends AbstractSliderButton {
 
   @Override
   public void playDownSound(SoundManager soundManager) {
-    soundManager.play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1));
+    soundManager.play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
   }
 
   private float getScale() {

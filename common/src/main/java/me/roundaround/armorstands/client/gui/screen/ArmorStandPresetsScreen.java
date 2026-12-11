@@ -179,9 +179,9 @@ public class ArmorStandPresetsScreen extends AbstractArmorStandScreen {
     for (int i = 0; i < BUTTONS_PER_PAGE; i++) {
       if (i < presets.size()) {
         this.presetButtons.get(i).setPose(presets.get(i));
-        this.presetButtons.get(i).visible = true;
+        this.presetButtons.get(i).setVisible(true);
       } else {
-        this.presetButtons.get(i).visible = false;
+        this.presetButtons.get(i).setVisible(false);
       }
     }
 

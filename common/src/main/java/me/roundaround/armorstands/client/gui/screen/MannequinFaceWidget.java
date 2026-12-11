@@ -33,7 +33,7 @@ public class MannequinFaceWidget extends DrawableWidget {
   }
 
   @Override
-  public void extractWidgetRenderState(@NotNull GuiGraphicsExtractor extractor, int mouseX, int mouseY, float delta) {
+  public void extractWidgetRenderState(@NotNull GuiGraphicsExtractor extractor) {
     extractor.fill(
         this.getX() - BACKGROUND_PADDING,
         this.getY() - BACKGROUND_PADDING,
